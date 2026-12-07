@@ -129,6 +129,8 @@ run_idx=1
 for run_name in "${run_names[@]}"; do
   export NAMELIST_RUN=$run_name
 
+  bash "$SCRIPT_DIR/storage_check.sh" || exit 1
+
   if [[ $WRF_MODE == '3dvar' ]]; then
     export NAMELIST_3DVar=${run3dvar_names[$run_idx - 1]}
   fi
